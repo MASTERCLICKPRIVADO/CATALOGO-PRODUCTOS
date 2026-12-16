@@ -127,8 +127,8 @@
         cuesta cada una. Por ejemplo: desde 2 prendas, 15% adicional.
       </p>
       <p style="font-size: 13px; color: #999; margin: 0 0 16px;">
-        Si el carrito alcanza varios tramos se aplica el de mayor cantidad.
-        Máximo {{ max_tramos }} tramos; el porcentaje no puede pasar de
+        Si el carrito alcanza varios criterios, se aplica el de mayor cantidad.
+        Máximo {{ max_tramos }} criterios; el porcentaje no puede pasar de
         {{ porcentaje_max }}%.
       </p>
 
@@ -154,7 +154,7 @@
               </select>
             </label>
             {% if not plantilla.activa %}
-            <button type="button" class="quitar-fila" title="Quitar este tramo">&times;</button>
+            <button type="button" class="quitar-fila" title="Quitar este criterio">&times;</button>
             {% endif %}
           </div>
           <p class="eco"></p>
@@ -179,7 +179,7 @@
                 <option value="0">Pausado</option>
               </select>
             </label>
-            <button type="button" class="quitar-fila" title="Quitar este tramo">&times;</button>
+            <button type="button" class="quitar-fila" title="Quitar este criterio">&times;</button>
           </div>
           <p class="eco"></p>
         </div>
@@ -187,14 +187,14 @@
       </div>
 
       <p id="sin-tramos" style="color: #999; font-style: italic; margin-top: 10px; display: none;">
-        Sin tramos llenos: esta plantilla no aplicaría ningún descuento por cantidad.
+        Sin criterios llenos: esta plantilla no aplicaría ningún descuento por cantidad.
       </p>
 
       {% if not plantilla.activa %}
       <button type="button" id="agregar-tramo"
               style="margin-top: 12px; background: none; border: 1px dashed #8a8f64;
                      color: #8a8f64; padding: 10px 18px; border-radius: 12px; cursor: pointer;">
-        + Agregar tramo
+        + Agregar criterio
       </button>
       {% endif %}
 
@@ -209,10 +209,10 @@
         <span>
           <strong style="color: #333;">Acumular con el descuento de la prenda</strong>
           <span style="display: block; font-size: 13px; color: #777; margin-top: 4px;">
-            <strong>Marcado:</strong> el % del tramo se aplica sobre el precio que
-            ya trae rebajado la prenda, así que los dos ahorros se suman.<br>
+            <strong>Marcado:</strong> el % del criterio se aplica sobre el precio que
+            ya trae rebajado la prenda, así que los dos descuentos se suman.<br>
             <strong>Sin marcar:</strong> gana el mayor de los dos descuentos (el
-            propio de la prenda o el del tramo), nunca los dos a la vez.
+            propio de la prenda o el del criterio), nunca los dos a la vez.
           </span>
         </span>
       </label>
@@ -222,7 +222,7 @@
                   padding: 20px 22px; background: #fafaf7;">
         <h3 style="color: #8a8f64; margin: 0 0 4px;">Vista previa</h3>
         <p style="font-size: 13px; color: #888; margin: 0 0 16px;">
-          Solo para mirar cómo quedarían los precios con los tramos de arriba.
+          Solo para mirar cómo quedarían los precios con los criterios de arriba.
           <strong>Estos dos números son un ejemplo y no se guardan</strong>:
           cámbialos para ver el efecto en una prenda cualquiera.
         </p>
@@ -333,7 +333,7 @@
             '<option value="0">Pausado</option>' +
           '</select>' +
         '</label>' +
-        '<button type="button" class="quitar-fila" title="Quitar este tramo">&times;</button>' +
+        '<button type="button" class="quitar-fila" title="Quitar este criterio">&times;</button>' +
       '</div>' +
       '<p class="eco"></p>';
     div.querySelector('[name="min_items"]').value =
@@ -438,7 +438,7 @@
           (n === 1 ? ' prenda' : ' prendas') + '</div>' +
         '<div style="font-size: 18px; font-weight: bold; margin-top: 2px;">' + pesos(fin) + '</div>' +
         '<div style="font-size: 11px; opacity: 0.85; margin-top: 2px;">' +
-          (pct > 0 ? 'tramo ' + pct + '% &middot; ' : '') + total + '% total</div>';
+          (pct > 0 ? 'criterio ' + pct + '% &middot; ' : '') + total + '% total</div>';
       simulador.appendChild(caja);
     }
 
@@ -559,7 +559,7 @@
 
   document.getElementById('agregar-tramo').addEventListener('click', function () {
     if (filas().length >= maxTramos) {
-      mostrar(cajaError, 'El máximo es ' + maxTramos + ' tramos.');
+      mostrar(cajaError, 'El máximo es ' + maxTramos + ' criterios.');
       return;
     }
     var fila = filaNueva(null, null, true);

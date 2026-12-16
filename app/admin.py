@@ -75,7 +75,7 @@ MAX_LARGO_NOMBRE = 40
 # Mensajes de resultado. Viajan como `?msg=` en el redirect posterior a cada
 # POST, para que un F5 no reenvíe el formulario.
 MENSAJES = {
-    "creada": "Plantilla creada. Ya puedes configurar sus tramos.",
+    "creada": "Plantilla creada. Ya puedes configurar sus criterios.",
     "guardada": "Plantilla guardada.",
     "activada": "Plantilla activada: es la que se aplica en el carrito.",
     "duplicada": "Plantilla duplicada. La copia queda inactiva.",
@@ -153,7 +153,7 @@ def validar_reglas(minimos_bruto, porcentajes_bruto, activos_bruto):
             continue
 
         if not minimo_txt or not pct_txt:
-            return [], "Hay un tramo con la cantidad o el porcentaje sin llenar.", avisos
+            return [], "Hay un criterio con la cantidad o el porcentaje sin llenar.", avisos
 
         try:
             minimo = int(minimo_txt)
@@ -176,7 +176,7 @@ def validar_reglas(minimos_bruto, porcentajes_bruto, activos_bruto):
 
         if minimo in vistos:
             return [], (
-                f"Hay dos tramos para la misma cantidad ({minimo} artículos). "
+                f"Hay dos criterios para la misma cantidad ({minimo} artículos). "
                 f"Deja solo uno."
             ), avisos
         vistos.add(minimo)
@@ -188,7 +188,7 @@ def validar_reglas(minimos_bruto, porcentajes_bruto, activos_bruto):
         })
 
     if len(reglas) > MAX_TRAMOS:
-        return [], f"Máximo {MAX_TRAMOS} tramos. Tienes {len(reglas)}.", avisos
+        return [], f"Máximo {MAX_TRAMOS} criterios. Tienes {len(reglas)}.", avisos
 
     reglas.sort(key=lambda r: r["min_items"])
 

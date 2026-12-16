@@ -10,11 +10,6 @@
    aparte y la tienda sigue igual hasta que le des a publicar.
 </p>
 <p style="font-size: 13px; color: #666; margin-top: 15px;">
-   Al publicar, <strong>el archivo manda sobre el inventario</strong>: el
-   stock queda como diga el catálogo que subas, aunque se hayan reservado
-   unidades desde que lo exportaste.
-</p>
-<p style="font-size: 13px; color: #666; margin-top: 15px;">
    Con la tienda cerrada nadie ve el catálogo ni puede reservar. Tú sigues
    entrando aquí.
 </p>
@@ -237,8 +232,7 @@
 
     <h1 style="color: #8a8f64; margin: 10px 0 4px;">Temporada</h1>
     <p style="color: #999; margin: 0; font-size: 0.85rem;">
-      El catálogo, los excluidos y el párrafo de términos. Se preparan aquí y
-      se publican cuando tú digas.
+      El catálogo, los excluidos y el párrafo de términos.
     </p>
 
     {% if msg %}<div class="caja-aviso caja-ok">{{ msg }}</div>{% endif %}
@@ -328,8 +322,6 @@
               </button>
             </div>
           </form>
-          <p style="margin: 0;">El último día cuenta entero: la tienda cierra
-             cuando termina ese día.</p>
         </div>
       </details>
       {% endif %}
@@ -417,11 +409,6 @@
           </button>
         </div>
       </form>
-      <p style="font-size: 13px; color: #777; margin: 0;">
-        Las dos fechas hacen falta. Con ellas la tienda se cierra sola el
-        último día y no tienes que volver aquí a cerrarla. Si pones una fecha
-        de inicio futura, abre sola ese día.
-      </p>
       {% endif %}
       {% endif %}
     </div>
@@ -461,9 +448,6 @@
             Copiar encabezados</button>
           <p>Y debajo una fila por artículo:</p>
           <pre class="ejemplo-cab fila">MASTER 93;4;Bucaramanga;IH7519;M;CAMISETA ENTRENO;Performance;219950;Hombre;Adulto;Futbol;Camiseta;30;153965;Ropa;Camisetas;;M;M;si</pre>
-          <p>Sin estas cuatro no se puede publicar: <code>referencia</code>,
-             <code>talla</code>, <code>ciudad</code> e <code>inventario</code>.
-             Las demás pueden ir vacías.</p>
           <p>La columna <code>aplica</code> es la que decide si ese artículo
              recibe el descuento por cantidad del carrito. En cada fila se
              escribe una de dos palabras:</p>
@@ -471,8 +455,7 @@
             <li><code>si</code> → el artículo <strong>sí</strong> recibe ese
                 descuento.</li>
             <li><code>no</code> → el artículo <strong>no</strong> lo recibe:
-                se queda con su precio, aunque sigue contando como unidad para
-                llegar al tramo de descuento de los demás.</li>
+                se queda con su precio.</li>
           </ul>
           <p>Es el mismo archivo que exporta Supabase, así que lo más fácil es
              subir ese tal cual. Si lo armas en Excel, también vale separar
@@ -526,9 +509,6 @@
           <p>Y debajo una fila por referencia excluida:</p>
           <pre class="ejemplo-cab fila">KQ6512;AFC 3 JSY;1
 JZ3160;AFC A JSY;1</pre>
-          <p>La única imprescindible es <code>article_id</code> (la
-             referencia). <code>campaign_name</code> e
-             <code>id_promocion</code> pueden faltar.</p>
         </div>
       </details>
 
@@ -651,10 +631,6 @@ JZ3160;AFC A JSY;1</pre>
         </p>
       </form>
     </div>
-    {% else %}
-    <p style="color: #999; font-style: italic; margin-top: 30px;">
-      No hay nada preparado. Sube al menos un archivo para poder publicar.
-    </p>
     {% endif %}
 
     <!-- ── Códigos de referido ────────────────────────────────────────── -->
@@ -669,14 +645,11 @@ JZ3160;AFC A JSY;1</pre>
     <div class="aparte">
     <h3 id="referidos" style="color: #8a8f64; margin: 45px 0 6px;">Códigos de referido</h3>
     <p style="font-size: 13px; color: #777; margin: 0 0 12px;">
-      El código que el cliente escribe al iniciar sesión o registrarse. La
-      <strong>ciudad</strong> del código es la que decide qué inventario ve
-      quien entra con él.
+      El código que el cliente escribe al iniciar sesión o registrarse.
     </p>
 
     <div class="caja-aviso caja-ojo" style="margin-top: 0;">
-      Aquí no hay «preparar y publicar»: <strong>lo que guardes vale desde
-      ya</strong>. Las reservas que ya se hicieron conservan el código con el
+      Las reservas que ya se hicieron conservan el código con el
       que se hicieron.
     </div>
 
@@ -715,8 +688,7 @@ JZ3160;AFC A JSY;1</pre>
     <div class="pieza {% if referido_csv %}lista{% endif %}">
       <h4>Reemplazar todos con un archivo</h4>
       <p class="nota">
-        Para no tener que agregarlos y quitarlos de uno en uno. <strong>El
-        archivo manda</strong>: los códigos que no estén en él se dan de baja.
+        Para no tener que agregarlos y quitarlos de uno en uno.
       </p>
       <p class="nota">
         Tres columnas: <code>codigo</code>, <code>nombre</code> y
@@ -735,8 +707,6 @@ JZ3160;AFC A JSY;1</pre>
             Copiar encabezados</button>
           <p>Y debajo una fila por persona:</p>
           <pre class="ejemplo-cab fila">COSORIO,Carolina Marcela Osorio Gil,Bucaramanga</pre>
-          <p>Las tres columnas son obligatorias. La <code>ciudad</code> tiene
-             que ser una de estas: {% for c in ciudades %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
           <p>Es el mismo formato que sale al
              <a href="/admin/referidos/csv" style="color: #8a8f64;">descargar el
              directorio actual</a>, así que lo más seguro es editar ese archivo.</p>

@@ -111,7 +111,7 @@
 
     {% if origen == 'respaldo' %}
     <div class="caja-aviso caja-ojo">
-      El carrito está aplicando en este momento los tramos de
+      El carrito está aplicando en este momento los criterios de
       <strong>respaldo</strong> del código, porque no se pudo leer la base de
       datos. Lo que active aquí entrará en vigor cuando la base de datos
       vuelva a responder.
@@ -131,7 +131,7 @@
         </span>
         {% else %}
         <span style="font-size: 13px; color: #8d6e00; font-style: italic;">
-          Esta plantilla no tiene ningún tramo activo, así que en la práctica
+          Esta plantilla no tiene ningún criterio activo, así que en la práctica
           no está descontando nada.
         </span>
         {% endfor %}
@@ -183,7 +183,7 @@
             <option value="{{ plantilla.id }}" data-nombre="{{ plantilla.nombre }}">
               {{ plantilla.nombre }}
               {%- set activos = plantilla.reglas | selectattr('activo') | list -%}
-              {%- if activos %} ({% for r in activos %}{{ r.min_items }}+ → {{ r.porcentaje }}%{{ ', ' if not loop.last }}{% endfor %}){% else %} (sin tramos){% endif %}
+              {%- if activos %} ({% for r in activos %}{{ r.min_items }}+ → {{ r.porcentaje }}%{{ ', ' if not loop.last }}{% endfor %}){% else %} (sin criterios){% endif %}
             </option>
             {% endfor %}
           </select>
@@ -239,7 +239,7 @@
           </span>
           {% else %}
           <span style="font-size: 13px; color: #999; font-style: italic;">
-            Sin tramos: esta plantilla no aplicaría ningún descuento.
+            Sin criterios: esta plantilla no aplicaría ningún descuento.
           </span>
           {% endfor %}
         </div>
@@ -299,8 +299,8 @@
         </button>
       </div>
       <p style="font-size: 12px; color: #888; margin: 12px 0 0;">
-        Nace inactiva y sin tramos: crearla nunca cambia el precio que ve el
-        cliente. Te lleva directo a su editor para que pongas los tramos.
+        Nace inactiva y sin criterios: crearla nunca cambia el precio que ve el
+        cliente. Te lleva directo a su editor para que pongas los criterios.
       </p>
     </form>
 
@@ -540,7 +540,7 @@
     if (!tarjeta) return;
 
     e.preventDefault();
-    if (!confirm('¿Borrar «' + tarjeta.dataset.nombre + '» y sus tramos? ' +
+    if (!confirm('¿Borrar «' + tarjeta.dataset.nombre + '» y sus criterios? ' +
                  'No se puede deshacer.')) return;
 
     var boton = form.querySelector('button');
@@ -568,6 +568,16 @@
         }
         tarjeta.remove();
         if (!lista.children.length) sinNada.style.display = '';
+        // Que tampoco siga ofreciéndose en «Elige la plantilla…». Si era la
+        // última, el formulario de activar se esconde: no queda qué activar.
+        var selector = document.getElementById('selector-plantilla');
+        if (selector) {
+          Array.prototype.slice.call(selector.options).forEach(function (op) {
+            if (op.value && op.value === tarjeta.dataset.id) op.remove();
+          });
+          var formAct = document.getElementById('form-activar');
+          if (formAct && selector.options.length <= 1) formAct.style.display = 'none';
+        }
         mostrar(cajaMsg, d.msg || 'Plantilla borrada.');
       })
       .catch(function () {
